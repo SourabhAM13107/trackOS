@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { request, sendJson } from "../../api/api";
@@ -263,9 +264,7 @@ function SignIn() {
       }
     >
 
-      {/* =================================
-          DARK / LIGHT MODE TOGGLE
-          ================================= */}
+      {/* DARK / LIGHT MODE TOGGLE */}
 
       <button
         type="button"
@@ -287,22 +286,20 @@ function SignIn() {
         <span className="theme-switch-knob"></span>
       </button>
 
-      {/* =================================
-          LEFT BRAND PANEL
-          ================================= */}
+      {/* LEFT BRAND PANEL */}
 
       <div className="login-brand">
 
         <div className="brand-inner">
 
           <h1 className="wordmark">
-            <span className="wm-apply">Apply</span>
-            <span className="wm-track">Track</span>
+            <span className="wm-apply">track</span>
+            <span className="wm-track">OS</span>
             <span className="wm-dot"></span>
           </h1>
 
           <p className="wm-tag">
-            Every drive. Every deadline. One place.
+            Discover. Apply. Track. Achieve.
           </p>
 
           <h2 className="brand-headline">
@@ -328,17 +325,15 @@ function SignIn() {
 
       </div>
 
-      {/* =================================
-          RIGHT AUTHENTICATION PANEL
-          ================================= */}
+      {/* RIGHT AUTHENTICATION PANEL */}
 
       <div className="login-panel">
 
         <div className="login-card">
 
           <h1 className="wordmark lg-mobile-brand">
-            <span className="wm-apply">Apply</span>
-            <span className="wm-track">Track</span>
+            <span className="wm-apply">track</span>
+            <span className="wm-track">OS</span>
             <span className="wm-dot"></span>
           </h1>
 
@@ -351,12 +346,10 @@ function SignIn() {
           <p className="lg-sub">
             {isRegister
               ? "Set up your academic profile and get started."
-              : "Sign in to continue to ApplyTrack."}
+              : "Sign in to continue to trackOS."}
           </p>
 
-          {/* =================================
-              STUDENT / ADMIN SELECTOR
-              ================================= */}
+          {/* STUDENT / ADMIN SELECTOR */}
 
           <div className="role-seg">
 
@@ -406,9 +399,7 @@ function SignIn() {
 
           </div>
 
-          {/* =================================
-              SIGN IN / REGISTER TABS
-              ================================= */}
+          {/* SIGN IN / REGISTER TABS */}
 
           <div className="mode-tabs">
 
@@ -430,9 +421,7 @@ function SignIn() {
 
           </div>
 
-          {/* =================================
-              AUTHENTICATION FORM
-              ================================= */}
+          {/* AUTHENTICATION FORM */}
 
           <form onSubmit={handleSubmit}>
 
@@ -506,23 +495,17 @@ function SignIn() {
 
             </div>
 
-            {/* =================================
-                STUDENT ACADEMIC PROFILE
-                ================================= */}
+            {/* STUDENT ACADEMIC PROFILE */}
 
             {isRegister && !isAdmin && (
 
               <>
-
-                {/* ACADEMIC CATALOGUE LOADING */}
 
                 {academicLoading && (
                   <p className="lg-sub">
                     Loading NIT Warangal academic programmes...
                   </p>
                 )}
-
-                {/* ACADEMIC CATALOGUE ERROR */}
 
                 {academicError && (
                   <div className="lg-error">
@@ -665,9 +648,7 @@ function SignIn() {
 
             )}
 
-            {/* =================================
-                ADMIN CODE
-                ================================= */}
+            {/* ADMIN CODE */}
 
             {isRegister && isAdmin && (
 
@@ -687,9 +668,7 @@ function SignIn() {
 
             )}
 
-            {/* =================================
-                ERROR MESSAGE
-                ================================= */}
+            {/* ERROR MESSAGE */}
 
             {error && (
               <div className="lg-error">
@@ -697,9 +676,7 @@ function SignIn() {
               </div>
             )}
 
-            {/* =================================
-                SUBMIT BUTTON
-                ================================= */}
+            {/* SUBMIT BUTTON */}
 
             <button
               type="submit"
@@ -732,9 +709,7 @@ function SignIn() {
 
           </form>
 
-          {/* =================================
-              SWITCH BETWEEN SIGN IN / REGISTER
-              ================================= */}
+          {/* SWITCH BETWEEN SIGN IN / REGISTER */}
 
           <p className="lg-switch">
 
