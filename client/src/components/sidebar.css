@@ -1113,3 +1113,39 @@
 .app-layout .sidebar .side-top {
   display: none !important;
 }
+
+/* Divider between Student Workspace and navigation */
+@media (min-width: 801px) {
+  .app-layout .sidebar-sticky-header::after {
+    content: "";
+    display: block;
+    height: 1px;
+    width: calc(100% - 16px);
+    margin: 20px 8px 22px;
+    background: var(--border);
+  }
+
+  .app-layout .sidebar-navigation .nav-label:first-child {
+    margin-top: 0;
+  }
+}
+
+/* Dark theme divider */
+:root[data-theme="dark"] .app-layout .sidebar-sticky-header::after {
+  background: #383838;
+}
+
+/* Darker sidebar collapse button */
+.app-layout .sidebar .sidebar-context .side-toggle {
+  background: #171717 !important;
+  border: 1px solid #303030 !important;
+  color: #C4C4C4 !important;
+  border-radius: 10px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.app-layout .sidebar .sidebar-context .side-toggle:hover {
+  background: #0D0D0D !important;
+  border-color: #84D20B !important;
+  color: #A6D957 !important;
+}

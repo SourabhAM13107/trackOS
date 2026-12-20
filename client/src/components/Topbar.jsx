@@ -51,7 +51,7 @@ function Topbar() {
   const profileRef = useRef(null);
   const notificationRef = useRef(null);
 
-  const title = TITLES[location.pathname] || "ApplyTrack";
+  const title = TITLES[location.pathname] || "trackOS";
 
   const today = new Date().toLocaleDateString("en-IN", {
     weekday: "long",
@@ -145,29 +145,25 @@ function Topbar() {
 
   return (
     <header className="topbar refined-topbar">
-
       {/* LEFT BRAND SECTION */}
       <div className="topbar-brand-section">
         <div className="topbar-brand wordmark">
-          <span className="wm-apply">Apply</span>
-          <span className="wm-track">Track</span>
+          <span className="wm-apply">track</span>
+          <span className="wm-track">OS</span>
           <span className="wm-dot" />
         </div>
       </div>
 
       {/* RIGHT CONTENT SECTION */}
       <div className="topbar-content-section">
-
         {/* PAGE INFORMATION */}
         <div className="topbar-left">
           <div className="topbar-heading">
             <div className="topbar-breadcrumb">
-              APPLYTRACK <span>/</span> {title.toUpperCase()}
+              TRACKOS <span>/</span> {title.toUpperCase()}
             </div>
 
-            <div className="topbar-hello">
-              {title}
-            </div>
+            <div className="topbar-hello">{title}</div>
 
             <div className="topbar-sub">
               {today} · NIT Warangal Placement Portal
@@ -177,7 +173,6 @@ function Topbar() {
 
         {/* NOTIFICATIONS AND PROFILE */}
         <div className="topbar-actions">
-
           {/* NOTIFICATION BELL */}
           <div
             className="notification-wrap"
@@ -283,18 +278,11 @@ function Topbar() {
                   </div>
 
                   <div>
-                    <div className="menu-name">
-                      {user?.name}
-                    </div>
-
-                    <div className="menu-mail">
-                      {user?.email}
-                    </div>
+                    <div className="menu-name">{user?.name}</div>
+                    <div className="menu-mail">{user?.email}</div>
 
                     <span className="tag">
-                      {isAdmin
-                        ? "Placement Admin"
-                        : "NITW Student"}
+                      {isAdmin ? "Placement Admin" : "NITW Student"}
                     </span>
                   </div>
                 </div>

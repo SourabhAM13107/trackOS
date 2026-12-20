@@ -242,9 +242,13 @@ function Dashboard() {
 
           <div className="dashboard-academic-tags">
             <span>{user?.department || "Department not set"}</span>
+
             <span>
-              {user?.programmeId || "Programme not set"}
+              {user?.programmeId === "BTECH_CSE"
+                ? "BTech"
+                : user?.programmeId || "Programme not set"}
             </span>
+
             <span>
               Class of {user?.expectedGraduationYear || "—"}
             </span>

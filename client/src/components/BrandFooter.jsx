@@ -43,13 +43,13 @@ const PAGE_FOOTERS = {
     eyebrow: "YOUR ACCOUNT",
     title: "Your profile. Your information. Your control.",
     description:
-      "Keep your academic details and account preferences updated to make the most of ApplyTrack.",
+      "Keep your academic details and account preferences updated to make the most of trackOS.",
     action: "Back to dashboard",
     path: "/dashboard",
   },
 
   "/about": {
-    eyebrow: "ABOUT APPLYTRACK",
+    eyebrow: "ABOUT TRACKOS",
     title: "A better organised placement experience.",
     description:
       "Built to bring opportunities, applications and placement progress together for the NIT Warangal community.",
@@ -108,17 +108,16 @@ function BrandFooter() {
 
   const pageInfo =
     PAGE_FOOTERS[location.pathname] || {
-      eyebrow: "THE APPLYTRACK EXPERIENCE",
+      eyebrow: "THE TRACKOS EXPERIENCE",
       title: "Your career journey, organised.",
       description:
         "Discover opportunities, manage applications and stay ahead of every placement milestone.",
-      action: "Explore ApplyTrack",
+      action: "Explore trackOS",
       path: "/dashboard",
     };
 
   return (
     <footer className="brand-footer">
-
       {/* PAGE-SPECIFIC CONTEXTUAL SECTION */}
       <section className="brand-footer-context">
         <div className="brand-footer-context-copy">
@@ -142,12 +141,10 @@ function BrandFooter() {
 
       {/* MAIN BRAND FOOTER */}
       <div className="brand-footer-main">
-
-        {/* Brand introduction */}
         <div className="brand-footer-about">
           <div className="brand-footer-logo">
-            <span>Apply</span>
-            <span>Track</span>
+            <span>track</span>
+            <span>OS</span>
             <span className="brand-footer-dot">.</span>
           </div>
 
@@ -159,22 +156,20 @@ function BrandFooter() {
           </p>
         </div>
 
-        {/* Platform links */}
+        {/* PLATFORM LINKS */}
         <div className="brand-footer-links">
-          <h3>Explore ApplyTrack</h3>
+          <h3>Explore trackOS</h3>
 
           <Link to="/about">About the platform</Link>
           <Link to="/dashboard">Student workspace</Link>
           <Link to="/drives">Explore opportunities</Link>
         </div>
 
-        {/* Social media */}
+        {/* SOCIAL MEDIA */}
         <div className="brand-footer-social">
           <h3>Connect with us</h3>
 
           <div className="brand-social-icons">
-
-            {/* Instagram */}
             <a
               href="#"
               aria-label="Instagram"
@@ -203,7 +198,6 @@ function BrandFooter() {
               </svg>
             </a>
 
-            {/* LinkedIn */}
             <a
               href="#"
               aria-label="LinkedIn"
@@ -220,13 +214,12 @@ function BrandFooter() {
               </svg>
             </a>
 
-            {/* GitHub */}
             <a
               href="https://github.com/SourabhAM13107/applytrack"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              title="View ApplyTrack on GitHub"
+              title="View trackOS on GitHub"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -237,23 +230,16 @@ function BrandFooter() {
                 <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.98 0 4.27-2.61 5.21-5.1 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z" />
               </svg>
             </a>
-
           </div>
 
           <p>Built for the NIT Warangal community.</p>
         </div>
-
       </div>
 
       {/* COPYRIGHT */}
       <div className="brand-footer-bottom">
-        <span>
-          © {new Date().getFullYear()} ApplyTrack
-        </span>
-
-        <span>
-          Discover. Apply. Track. Achieve.
-        </span>
+        <span>© {new Date().getFullYear()} trackOS</span>
+        <span>Discover. Apply. Track. Achieve.</span>
       </div>
     </footer>
   );

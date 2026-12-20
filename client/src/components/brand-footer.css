@@ -555,3 +555,160 @@
     padding: 5px 0;
   }
 }
+
+
+/* =========================================================
+   APPLYTRACK — BALANCED, CENTRED FOOTER LAYOUT
+   ========================================================= */
+
+/* Remove the old sidebar-based left offset */
+.app-layout > .brand-footer {
+  padding-left: clamp(28px, 5vw, 90px) !important;
+  padding-right: clamp(28px, 5vw, 90px) !important;
+}
+
+/* Centre the contextual message */
+.brand-footer-context {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto 38px;
+  padding-bottom: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  text-align: center;
+}
+
+.brand-footer-context-copy {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+.brand-footer-context-copy h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.brand-footer-context-copy p {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.brand-footer-context-action {
+  justify-content: center;
+}
+
+/* Balanced three-column main footer */
+.brand-footer-main {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+
+  column-gap: clamp(35px, 5vw, 85px);
+}
+
+/* Centre brand introduction */
+.brand-footer-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Centre navigation column */
+.brand-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Centre social column */
+.brand-footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-social-icons {
+  justify-content: center;
+}
+
+/* Consistent content width for copyright */
+.brand-footer-bottom {
+  width: 100%;
+  max-width: 1440px;
+  margin: 42px auto 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .brand-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px;
+  }
+
+  .brand-footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .brand-footer-links,
+  .brand-footer-social {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .brand-social-icons {
+    justify-content: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .app-layout > .brand-footer {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+
+  .brand-footer-context {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .brand-footer-context-copy {
+    text-align: left;
+  }
+
+  .brand-footer-context-copy p {
+    margin-left: 0;
+  }
+
+  .brand-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .brand-footer-about,
+  .brand-footer-links,
+  .brand-footer-social {
+    grid-column: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .brand-social-icons {
+    justify-content: flex-start;
+  }
+}
+

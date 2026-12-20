@@ -477,3 +477,89 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================
+   TRACKOS — REFINED BLUE TO GOLD GRADIENT
+   ========================================= */
+
+.login-brand .wm-track,
+.login-page .lg-mobile-brand .wm-track {
+  display: inline-block;
+
+  background: linear-gradient(
+    110deg,
+    #172B4D 0%,
+    #52627A 15%,
+    #8C8065 30%,
+    #C18D36 45%,
+    #E8D39B 55%,
+    #C18D36 70%,
+    #8C8065 85%,
+    #172B4D 100%
+  );
+
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: trackOSLogoFlow 9s linear infinite;
+}
+
+@keyframes trackOSLogoFlow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brand .wm-track,
+  .login-page .lg-mobile-brand .wm-track {
+    animation: none;
+  }
+}
+
+
+/* TRACKOS LOGO — CLEAN LIGHT THEME BLUE */
+
+.login-brand .wm-track,
+.login-page .lg-mobile-brand .wm-track {
+  background: linear-gradient(
+    90deg,
+    #4779B8 0%,
+    #78A5D5 50%,
+    #4779B8 100%
+  );
+
+  background-size: 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: none;
+}
+
+/* DARK THEME — LIME GREEN */
+
+:root[data-theme="dark"] .login-brand .wm-track,
+:root[data-theme="dark"] .login-page .lg-mobile-brand .wm-track {
+  background: linear-gradient(
+    90deg,
+    #84D20B,
+    #A6D957,
+    #E9FFC7,
+    #A6D957,
+    #84D20B
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

@@ -3,6 +3,7 @@ const express = require("express");
 const Drive = require("../models/Drive");
 const User = require("../models/User");
 const Application = require("../models/Application");
+const Notification = require("../models/Notification");
 const requireAdmin = require("../middleware/checkAdmin");
 
 const {
@@ -76,6 +77,9 @@ function matchesAcademicEligibility(drive, user) {
 // =============================================
 // ADMIN: POST A NEW DRIVE
 // POST /api/drives
+//
+// Automatically creates notifications for
+// students eligible for the new drive.
 // =============================================
 
 router.post("/", async (req, res) => {
@@ -93,9 +97,85 @@ router.post("/", async (req, res) => {
 
     if (!admin) return;
 
+    // Create the drive first.
     const drive = await Drive.create(driveData);
 
-    res.status(201).json(drive);
+    let notificationCount = 0;
+
+    try {
+      // Find students matching department eligibility.
+      const departmentFilter = {
+        role: "student",
+      };
+
+      if (!drive.eligibleDepartments.includes("ALL")) {
+        departmentFilter.department = {
+          $in: drive.eligibleDepartments,
+        };
+      }
+
+      const students = await User.find(departmentFilter)
+        .select(
+          "_id department programmeId expectedGraduationYear"
+        )
+        .lean();
+
+      // Apply degree, programme and graduation-year eligibility.
+      const eligibleStudents = students.filter((student) =>
+        matchesAcademicEligibility(drive, student)
+      );
+
+      // Notify only while applications are open.
+      const applicationStillOpen =
+        new Date(drive.lastDate) >= new Date();
+
+      if (
+        applicationStillOpen &&
+        eligibleStudents.length > 0
+      ) {
+        // Upsert avoids duplicate notifications for the same
+        // student and drive.
+        const operations = eligibleStudents.map((student) => ({
+          updateOne: {
+            filter: {
+              user: student._id,
+              drive: drive._id,
+            },
+            update: {
+              $setOnInsert: {
+                user: student._id,
+                drive: drive._id,
+                type: "new_drive",
+                title: `New placement drive: ${drive.companyName}`,
+                message: `${drive.role} is now open for applications. Check the opportunity and its eligibility details.`,
+                isRead: false,
+                readAt: null,
+              },
+            },
+            upsert: true,
+          },
+        }));
+
+        const result = await Notification.bulkWrite(
+          operations,
+          { ordered: false }
+        );
+
+        notificationCount =
+          result.upsertedCount || 0;
+      }
+    } catch (notificationError) {
+      // A notification failure must not undo drive creation.
+      console.error(
+        "Drive notification generation failed:",
+        notificationError
+      );
+    }
+
+    res.status(201).json({
+      ...drive.toObject(),
+      notificationCount,
+    });
 
   } catch (error) {
     res.status(400).json({
@@ -162,6 +242,110 @@ router.get("/", async (req, res) => {
     });
   }
 });
+
+// =============================================
+// STUDENT: GET NOTIFICATIONS
+// GET /api/drives/notifications?userId=...
+//
+// Returns latest notifications and unread count.
+// =============================================
+
+router.get("/notifications", async (req, res) => {
+  try {
+    const { userId } = req.query;
+
+    const user = await User.findById(userId);
+
+    if (!user || user.role !== "student") {
+      return res.status(404).json({
+        message: "Student not found",
+      });
+    }
+
+    const [notifications, unreadCount] =
+      await Promise.all([
+        Notification.find({
+          user: user._id,
+        })
+          .populate({
+            path: "drive",
+            select:
+              "companyName role driveType packageLPA stipend location lastDate applyLink",
+          })
+          .sort({ createdAt: -1 })
+          .limit(20)
+          .lean(),
+
+        Notification.countDocuments({
+          user: user._id,
+          isRead: false,
+        }),
+      ]);
+
+    res.json({
+      notifications,
+      unreadCount,
+    });
+
+  } catch (error) {
+    res.status(400).json({
+      message: error.message,
+    });
+  }
+});
+
+// =============================================
+// STUDENT: MARK NOTIFICATION AS READ
+// POST /api/drives/notifications/:notificationId/read
+//
+// Marks notification as seen permanently.
+// =============================================
+
+router.post(
+  "/notifications/:notificationId/read",
+  async (req, res) => {
+    try {
+      const { userId } = req.body;
+
+      const user = await User.findById(userId);
+
+      if (!user || user.role !== "student") {
+        return res.status(404).json({
+          message: "Student not found",
+        });
+      }
+
+      const notification = await Notification.findOne({
+        _id: req.params.notificationId,
+        user: user._id,
+      });
+
+      if (!notification) {
+        return res.status(404).json({
+          message: "Notification not found",
+        });
+      }
+
+      if (!notification.isRead) {
+        notification.isRead = true;
+        notification.readAt = new Date();
+
+        await notification.save();
+      }
+
+      res.json({
+        message: "Notification marked as read",
+        driveId: notification.drive,
+        isRead: notification.isRead,
+      });
+
+    } catch (error) {
+      res.status(400).json({
+        message: error.message,
+      });
+    }
+  }
+);
 
 // =============================================
 // ADMIN: GET ALL DRIVES
@@ -416,10 +600,7 @@ router.get("/admin/overview", async (req, res) => {
         )
         .lean(),
 
-      // =====================================
-      // STUDENT ACADEMIC DATA
-      // =====================================
-
+      // Student academic data
       User.aggregate([
         {
           $match: {
@@ -490,16 +671,10 @@ router.get("/admin/overview", async (req, res) => {
       ]),
     ]);
 
-    // =====================================
-    // CALCULATE OVERALL STATISTICS
-    // =====================================
-
+    // Calculate overall statistics
     const placed = placedStudentIds.length;
 
-    // =====================================
-    // DEPARTMENT-WISE ANALYTICS
-    // =====================================
-
+    // Department-wise analytics
     const departmentOfferMap = new Map(
       departmentOffers.map((item) => [
         item._id,
@@ -528,10 +703,7 @@ router.get("/admin/overview", async (req, res) => {
       };
     });
 
-    // =====================================
-    // DEGREE-WISE ANALYTICS
-    // =====================================
-
+    // Degree-wise analytics
     const degreeWise = buildBreakdown(
       academicStudents,
       (student) => {
@@ -543,19 +715,13 @@ router.get("/admin/overview", async (req, res) => {
       }
     );
 
-    // =====================================
-    // PROGRAMME-WISE ANALYTICS
-    // =====================================
-
+    // Programme-wise analytics
     const programmeWise = buildBreakdown(
       academicStudents,
       (student) => student.programmeId || "Unspecified"
     );
 
-    // =====================================
-    // BATCH-WISE ANALYTICS
-    // =====================================
-
+    // Batch-wise analytics
     const batchWise = buildBreakdown(
       academicStudents,
       (student) =>
@@ -569,10 +735,7 @@ router.get("/admin/overview", async (req, res) => {
       return Number(a.name) - Number(b.name);
     });
 
-    // =====================================
-    // SEND ANALYTICS RESPONSE
-    // =====================================
-
+    // Send analytics response
     res.json({
       totalStudents,
       totalDrives,
@@ -591,24 +754,20 @@ router.get("/admin/overview", async (req, res) => {
             )
           : 0,
 
-      // Existing department analytics
       departments,
 
-      // New academic analytics
       academicBreakdown: {
         degrees: degreeWise,
         programmes: programmeWise,
         batches: batchWise,
       },
 
-      // Existing recruiter analytics
       topRecruiters: topRecruiters.map((item) => ({
         company: item._id,
         offers: item.offers,
         roles: item.roles,
       })),
 
-      // Existing deadline analytics
       upcomingDeadlines,
     });
 
@@ -644,8 +803,13 @@ router.delete("/:id", async (req, res) => {
       });
     }
 
-    // Remove applications linked to this drive
+    // Remove applications linked to this drive.
     await Application.deleteMany({
+      drive: drive._id,
+    });
+
+    // Remove notifications linked to this drive.
+    await Notification.deleteMany({
       drive: drive._id,
     });
 

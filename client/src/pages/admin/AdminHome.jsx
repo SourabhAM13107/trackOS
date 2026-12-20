@@ -14,6 +14,9 @@ function AdminHome() {
   const [message, setMessage] = useState("");
   const [activeDetail, setActiveDetail] = useState(null);
 
+  // Progressive drive display: 4 initially, then 8, then all.
+  const [visibleDriveCount, setVisibleDriveCount] = useState(4);
+
   async function loadDashboard() {
     setLoading(true);
     setError("");
@@ -127,6 +130,29 @@ function AdminHome() {
   const closedDrives = drives.filter(
     (drive) => new Date(drive.lastDate) < today
   );
+
+  // Display only the requested number of drives.
+  const visibleDrives = drives.slice(0, visibleDriveCount);
+
+  // First click: show the next four.
+  function showFourMore() {
+    setVisibleDriveCount(Math.min(8, drives.length));
+  }
+
+  // Second click: show every remaining drive.
+  function showAllDrives() {
+    setVisibleDriveCount(drives.length);
+  }
+
+  // Return to the initial four.
+  function showLessDrives() {
+    setVisibleDriveCount(4);
+
+    document.getElementById("admin-drives")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
 
   const stats = [
     {
@@ -417,8 +443,11 @@ function AdminHome() {
 
       </section>
 
-      {/* All drives */}
-      <section className="admin-section admin-drives-section" id="admin-drives">
+      {/* Manage placement drives */}
+      <section
+        className="admin-section admin-drives-section"
+        id="admin-drives"
+      >
         <div className="admin-section-heading">
           <div>
             <h2>Manage Placement Drives</h2>
@@ -443,78 +472,118 @@ function AdminHome() {
             </Link>
           </div>
         ) : (
-          <div className="admin-drive-grid">
-            {drives.map((drive) => {
-              const isOpen = new Date(drive.lastDate) >= today;
+          <>
+            <div className="admin-drive-grid">
+              {visibleDrives.map((drive) => {
+                const isOpen = new Date(drive.lastDate) >= today;
 
-              return (
-                <article className="admin-drive-card" key={drive._id}>
-                  <div className="admin-drive-card-top">
-                    <div className="admin-company-avatar">
-                      {drive.companyName.charAt(0).toUpperCase()}
+                return (
+                  <article className="admin-drive-card" key={drive._id}>
+                    <div className="admin-drive-card-top">
+                      <div className="admin-company-avatar">
+                        {drive.companyName.charAt(0).toUpperCase()}
+                      </div>
+
+                      <span
+                        className={
+                          isOpen
+                            ? "admin-drive-status open"
+                            : "admin-drive-status closed"
+                        }
+                      >
+                        {isOpen ? "Open" : "Closed"}
+                      </span>
                     </div>
 
-                    <span
-                      className={
-                        isOpen
-                          ? "admin-drive-status open"
-                          : "admin-drive-status closed"
-                      }
-                    >
-                      {isOpen ? "Open" : "Closed"}
-                    </span>
-                  </div>
+                    <h3>{drive.companyName}</h3>
+                    <p className="admin-drive-role">{drive.role}</p>
 
-                  <h3>{drive.companyName}</h3>
-                  <p className="admin-drive-role">{drive.role}</p>
+                    <div className="admin-drive-details">
+                      <div>
+                        <span>Applicants</span>
+                        <strong>{drive.applicants}</strong>
+                      </div>
 
-                  <div className="admin-drive-details">
-                    <div>
-                      <span>Applicants</span>
-                      <strong>{drive.applicants}</strong>
+                      <div>
+                        <span>Package</span>
+                        <strong>
+                          {drive.packageLPA !== undefined
+                            ? `${drive.packageLPA} LPA`
+                            : "Not specified"}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>Last date</span>
+                        <strong>
+                          {new Date(drive.lastDate).toLocaleDateString()}
+                        </strong>
+                      </div>
                     </div>
 
-                    <div>
-                      <span>Package</span>
-                      <strong>
-                        {drive.packageLPA !== undefined
-                          ? `${drive.packageLPA} LPA`
-                          : "Not specified"}
-                      </strong>
-                    </div>
+                    <div className="admin-drive-card-footer">
+                      <button
+                        className="admin-view-btn"
+                        onClick={() =>
+                          setActiveDetail({
+                            type: "drive",
+                            drive,
+                          })
+                        }
+                      >
+                        View details
+                      </button>
 
-                    <div>
-                      <span>Last date</span>
-                      <strong>
-                        {new Date(drive.lastDate).toLocaleDateString()}
-                      </strong>
+                      <button
+                        className="admin-delete-btn"
+                        onClick={() => handleDelete(drive)}
+                      >
+                        Delete
+                      </button>
                     </div>
-                  </div>
+                  </article>
+                );
+              })}
+            </div>
 
-                  <div className="admin-drive-card-footer">
+            {/* Show 4 more, then Show all */}
+            {drives.length > 4 && (
+              <div className="admin-drive-pagination">
+
+                {visibleDriveCount === 4 && (
+                  <button
+                    type="button"
+                    className="admin-show-more"
+                    onClick={showFourMore}
+                  >
+                    Show More ↓
+                  </button>
+                )}
+
+                {visibleDriveCount > 4 &&
+                  visibleDriveCount < drives.length && (
                     <button
-                      className="admin-view-btn"
-                      onClick={() =>
-                        setActiveDetail({
-                          type: "drive",
-                          drive,
-                        })
-                      }
+                      type="button"
+                      className="admin-show-all"
+                      onClick={showAllDrives}
                     >
-                      View details
+                      Show All {drives.length} drives →
                     </button>
+                  )}
 
-                    <button
-                      className="admin-delete-btn"
-                      onClick={() => handleDelete(drive)}
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                {visibleDriveCount >= drives.length && (
+                  <button
+                    type="button"
+                    className="admin-show-more"
+                    onClick={showLessDrives}
+                  >
+                    Show Less ↑
+                  </button>
+                )}
+
+              </div>
+            )}
+          </>
         )}
       </section>
 
@@ -641,6 +710,7 @@ function AdminHome() {
                     <span>Applicants</span>
                     <strong>{activeDetail.drive.applicants}</strong>
                   </div>
+
                   <div>
                     <span>Package</span>
                     <strong>
@@ -648,12 +718,14 @@ function AdminHome() {
                       {activeDetail.drive.packageLPA !== undefined ? " LPA" : ""}
                     </strong>
                   </div>
+
                   <div>
                     <span>Departments</span>
                     <strong>
                       {activeDetail.drive.eligibleDepartments.join(", ")}
                     </strong>
                   </div>
+
                   <div>
                     <span>Last date</span>
                     <strong>
@@ -662,12 +734,14 @@ function AdminHome() {
                       ).toLocaleDateString()}
                     </strong>
                   </div>
+
                   <div>
                     <span>Location</span>
                     <strong>
                       {activeDetail.drive.location || "Not specified"}
                     </strong>
                   </div>
+
                   <div>
                     <span>Work mode</span>
                     <strong>

@@ -22,7 +22,7 @@ const ADMIN_LINKS = [
 
 const GENERAL_LINKS = [
   { to: "/account", icon: "⚙", label: "Settings" },
-  { to: "/about", icon: "ⓘ", label: "About ApplyTrack" },
+  { to: "/about", icon: "ⓘ", label: "About trackOS" },
 ];
 
 function Sidebar({ open, onToggle, onNavigate }) {
@@ -50,9 +50,7 @@ function Sidebar({ open, onToggle, onNavigate }) {
         }
       >
         <span className="nav-icon">{link.icon}</span>
-
         <span className="nav-text">{link.label}</span>
-
         <span className="sidebar-link-indicator" />
       </NavLink>
     ));
@@ -61,8 +59,7 @@ function Sidebar({ open, onToggle, onNavigate }) {
   return (
     <>
       <aside className={open ? "sidebar" : "sidebar mini"}>
-
-        {/* WORKSPACE HEADER WITH HAMBURGER */}
+        {/* WORKSPACE HEADER WITH TOGGLE */}
         <div className="sidebar-sticky-header">
           <div className="sidebar-context">
             <span className="sidebar-context-dot" />
@@ -88,38 +85,30 @@ function Sidebar({ open, onToggle, onNavigate }) {
 
         {/* MAIN NAVIGATION */}
         <div className="sidebar-navigation">
-
           <div className="nav-label">
             {isAdmin ? "MANAGEMENT" : "WORKSPACE"}
           </div>
 
           <nav className="nav">
-            {renderLinks(
-              isAdmin ? ADMIN_LINKS : STUDENT_LINKS
-            )}
+            {renderLinks(isAdmin ? ADMIN_LINKS : STUDENT_LINKS)}
           </nav>
 
           <div className="sidebar-divider" />
 
-          <div className="nav-label">
-            PREFERENCES
-          </div>
+          <div className="nav-label">PREFERENCES</div>
 
           <nav className="nav">
             {renderLinks(GENERAL_LINKS)}
           </nav>
 
-          {/* USER PROFILE BELOW ABOUT APPLYTRACK */}
+          {/* USER PROFILE */}
           <div className="sidebar-bottom">
-
             <div className="side-user">
-
               <div className="avatar">
                 {user?.name?.charAt(0).toUpperCase() || "U"}
               </div>
 
               <div className="side-user-text">
-
                 <div className="side-user-name">
                   {user?.name || "User"}
                 </div>
@@ -130,7 +119,6 @@ function Sidebar({ open, onToggle, onNavigate }) {
                     : ""}
                   {user?.role || "student"}
                 </div>
-
               </div>
 
               <button
@@ -142,14 +130,12 @@ function Sidebar({ open, onToggle, onNavigate }) {
               >
                 ↗
               </button>
-
             </div>
 
             <div className="sidebar-version">
-              <span>ApplyTrack</span>
+              <span>trackOS</span>
               <span>Campus Placement Portal</span>
             </div>
-
           </div>
         </div>
       </aside>
@@ -172,7 +158,6 @@ function Sidebar({ open, onToggle, onNavigate }) {
         onCancel={() => setAskSignOut(false)}
         onConfirm={handleSignOut}
       />
-
     </>
   );
 }
