@@ -1,4 +1,4 @@
-# ApplyTrack
+# trackOS
 
 A placement tracker for NITW students, built with the MERN stack (MongoDB, Express, React, Node.js).
 
